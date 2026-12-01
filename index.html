@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Personajes</title>
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter y Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen w-full relative flex items-center justify-center py-12 px-5 sm:py-16 sm:px-8 overflow-x-hidden bg-slate-950 text-white selection:bg-pink-500 selection:text-white" style="background-image: url('1000514837_2.jpg'), url('1000514837.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
+
+    <!-- Ilustración SVG estilizada de respaldo (se muestra automáticamente si no se encuentra la imagen local) -->
+    <div id="fallbackArtwork" class="fixed inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center bg-[#2f4999]">
+        <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full object-cover">
+            <defs>
+                <radialGradient id="skinGrad" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#f6d8cc"/>
+                    <stop offset="75%" stop-color="#e3bca9"/>
+                    <stop offset="100%" stop-color="#c99f8c"/>
+                </radialGradient>
+                <linearGradient id="hoodBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#456ad6"/>
+                    <stop offset="50%" stop-color="#3556b8"/>
+                    <stop offset="100%" stop-color="#223a85"/>
+                </linearGradient>
+                <linearGradient id="pinkLining" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#d97aa8"/>
+                    <stop offset="100%" stop-color="#9e4772"/>
+                </linearGradient>
+            </defs>
+            <!-- Fondo base azul profundo -->
+            <rect width="800" height="800" fill="url(#hoodBlue)"/>
+            <!-- Interior rosa de la capucha -->
+            <path d="M 80 260 Q 400 130 720 260 L 740 760 L 60 760 Z" fill="url(#pinkLining)"/>
+            <!-- Rostro -->
+            <path d="M 110 295 Q 400 185 690 295 Q 725 560 540 655 Q 400 715 260 655 Q 75 560 110 295 Z" fill="url(#skinGrad)"/>
+            <!-- Cuello, vestimenta oscura y moño azul -->
+            <path d="M 230 645 Q 400 710 570 645 L 640 800 L 160 800 Z" fill="#14151a"/>
+            <polygon points="310,665 400,745 490,665 400,695" fill="#e8d5c8"/>
+            <path d="M 355 765 L 400 715 L 445 765" fill="none" stroke="#3b78c2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Ojo izquierdo grande color cian -->
+            <g transform="translate(265, 420)">
+                <ellipse cx="0" cy="0" rx="108" ry="118" fill="#121316"/>
+                <ellipse cx="0" cy="0" rx="88" ry="96" fill="#7fd6cf"/>
+                <ellipse cx="0" cy="0" rx="64" ry="70" fill="#121316"/>
+                <ellipse cx="0" cy="0" rx="42" ry="48" fill="#f7f4f0"/>
+                <path d="M -85 112 L -65 128 L -42 114 L -18 130 L 6 115 L 30 130 L 55 114 L 75 126" fill="none" stroke="#121316" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Ojo derecho grande color cian -->
+            <g transform="translate(535, 420)">
+                <ellipse cx="0" cy="0" rx="108" ry="118" fill="#121316"/>
+                <ellipse cx="0" cy="0" rx="88" ry="96" fill="#7fd6cf"/>
+                <ellipse cx="0" cy="0" rx="64" ry="70" fill="#121316"/>
+                <ellipse cx="0" cy="0" rx="42" ry="48" fill="#f7f4f0"/>
+                <path d="M -75 126 L -55 114 L -30 130 L -6 115 L 18 130 L 42 114 L 65 128 L 85 112" fill="none" stroke="#121316" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Expresión sutil -->
+            <path d="M 386 588 Q 400 576 414 588" fill="none" stroke="#18181b" stroke-width="7" stroke-linecap="round"/>
+            <!-- Bordes exteriores de la capucha azul -->
+            <path d="M 0 0 L 800 0 L 800 800 L 705 800 L 715 285 Q 400 165 85 285 L 95 800 L 0 800 Z" fill="url(#hoodBlue)"/>
+            <!-- Detalles rosas en la capucha -->
+            <path d="M 115 110 Q 105 210 92 285" fill="none" stroke="#e38db6" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 685 110 Q 695 210 708 285" fill="none" stroke="#e38db6" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- Imagen local de fondo principal con respaldo automático -->
+    <img 
+        id="bgPhoto"
+        src="1000514837_2.jpg" 
+        alt="Fondo" 
+        onload="document.getElementById('fallbackArtwork').style.display='none'; this.classList.remove('hidden');"
+        onerror="if(!this.dataset.triedFallback){ this.dataset.triedFallback='1'; this.src='1000514837.jpg'; } else { this.classList.add('hidden'); }"
+        class="fixed inset-0 w-full h-full object-cover object-center z-0"
+    />
+
+    <!-- Capa sutil para mantener el contraste sin opacar el fondo -->
+    <div class="fixed inset-0 bg-slate-950/20 pointer-events-none z-0"></div>
+
+    <!-- Tarjeta Central Compacta con Efecto Cristal Esmerilado Oscuro (Glassmorphism) -->
+    <main class="relative z-10 w-full max-w-[385px] my-4 bg-[rgba(15,20,40,0.68)] backdrop-blur-md border border-white/25 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-5 sm:p-7 transition-all duration-300">
+        
+        <!-- Línea superior brillante -->
+        <div class="absolute -top-px left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-cyan-300 to-transparent opacity-85"></div>
+
+        <!-- Encabezado -->
+        <header class="text-center mb-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-cyan-200 mb-2.5 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-pink-400 animate-pulse"></span>
+                <span>Buzón de Sugerencias</span>
+            </div>
+            <h1 class="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight leading-tight bg-gradient-to-r from-white via-cyan-100 to-pink-200 bg-clip-text text-transparent">
+                ¿Qué personaje quieres ver?
+            </h1>
+            <p class="text-slate-200/90 text-xs sm:text-sm mt-2 leading-relaxed">
+                Escribe tu propuesta abajo y me llegará directamente. ¡Puedes sugerir el que quieras!
+            </p>
+        </header>
+
+        <!-- Formulario conectado a Formspree -->
+        <form 
+            id="characterForm" 
+            action="https://formspree.io/f/xjywqoav" 
+            method="POST" 
+            class="space-y-4"
+        >
+            <!-- Campo 1: Nombre del personaje -->
+            <div>
+                <label for="characterName" class="block text-xs sm:text-sm font-semibold text-slate-100 mb-1.5">
+                    Nombre del personaje <span class="text-pink-400">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="characterName" 
+                    name="personaje" 
+                    required 
+                    placeholder="Ej. Stocking, Hatsune Miku, Sans..."
+                    class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-950/60 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400 transition-all"
+                >
+            </div>
+
+            <!-- Campo 2: De dónde proviene -->
+            <div>
+                <label for="origin" class="block text-xs sm:text-sm font-semibold text-slate-100 mb-1.5">
+                    ¿De dónde proviene? <span class="text-pink-400">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="origin" 
+                    name="origen" 
+                    required 
+                    placeholder="Anime, videojuego, serie, cómic..."
+                    class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-950/60 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400/70 focus:border-pink-400 transition-all"
+                >
+            </div>
+
+            <!-- Campo 3: Comentario opcional -->
+            <div>
+                <label for="message" class="block text-xs sm:text-sm font-semibold text-slate-100 mb-1.5">
+                    Escribe algo <span class="text-slate-300/75 font-normal text-xs">(Opcional)</span>
+                </label>
+                <textarea 
+                    id="message" 
+                    name="comentario" 
+                    rows="2" 
+                    placeholder="Algún detalle, versión del personaje, o un saludo..."
+                    class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-950/60 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400/70 focus:border-blue-400 transition-all resize-none"
+                ></textarea>
+            </div>
+
+            <!-- Botón de Enviar -->
+            <button 
+                type="submit" 
+                id="submitBtn"
+                class="w-full py-3 px-5 rounded-2xl font-display font-bold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-cyan-300 via-blue-300 to-pink-300 hover:from-cyan-200 hover:to-pink-200 active:scale-[0.98] shadow-[0_0_25px_rgba(120,213,215,0.35)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+                <span id="btnText">Enviar sugerencia</span>
+                <svg id="btnIcon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+                <svg id="btnSpinner" class="hidden w-4 h-4 sm:w-5 sm:h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+            </button>
+        </form>
+
+        <!-- Mensaje de error en caso de fallo de red (Oculto por defecto) -->
+        <div id="errorBox" class="hidden mt-4 p-3.5 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-100 text-xs text-center">
+            Hubo un problema al enviar tu sugerencia. Por favor, inténtalo de nuevo en unos segundos.
+        </div>
+
+        <!-- Pantalla de Confirmación Limpia (Oculta por defecto) -->
+        <div id="successBox" class="hidden py-4 px-3 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-tr from-cyan-400/20 to-pink-400/20 border border-cyan-300/40 flex items-center justify-center shadow-[0_0_25px_rgba(120,213,215,0.25)]">
+                <svg class="w-7 h-7 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            
+            <div class="space-y-1.5">
+                <h2 class="font-display text-xl font-bold text-white">
+                    ¡Sugerencia enviada!
+                </h2>
+                <p id="successDetail" class="text-xs sm:text-sm text-slate-200/90 leading-relaxed"></p>
+            </div>
+
+            <button 
+                type="button" 
+                onclick="resetFormView()" 
+                class="w-full py-2.5 px-4 rounded-2xl font-display font-semibold text-xs sm:text-sm text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all cursor-pointer"
+            >
+                Enviar otro personaje
+            </button>
+        </div>
+    </main>
+
+    <!-- Lógica de envío mediante Fetch JSON a Formspree -->
+    <script>
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjywqoav';
+        const form = document.getElementById('characterForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+        const btnSpinner = document.getElementById('btnSpinner');
+        const successBox = document.getElementById('successBox');
+        const successDetail = document.getElementById('successDetail');
+        const errorBox = document.getElementById('errorBox');
+
+        function setLoadingState(isLoading) {
+            submitBtn.disabled = isLoading;
+            if (isLoading) {
+                btnText.textContent = 'Enviando...';
+                btnIcon.classList.add('hidden');
+                btnSpinner.classList.remove('hidden');
+            } else {
+                btnText.textContent = 'Enviar sugerencia';
+                btnIcon.classList.remove('hidden');
+                btnSpinner.classList.add('hidden');
+            }
+        }
+
+        function resetFormView() {
+            form.reset();
+            successBox.classList.add('hidden');
+            errorBox.classList.add('hidden');
+            form.classList.remove('hidden');
+            setLoadingState(false);
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            errorBox.classList.add('hidden');
+            setLoadingState(true);
+
+            const personaje = document.getElementById('characterName').value.trim();
+            const origen = document.getElementById('origin').value.trim();
+            const comentario = document.getElementById('message').value.trim();
+
+            const payload = {
+                personaje: personaje,
+                origen: origen,
+                comentario: comentario || '(Sin comentario adicional)'
+            };
+
+            try {
+                const response = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    form.classList.add('hidden');
+                    successDetail.textContent = `Tu propuesta "${personaje}" (${origen}) ha sido recibida. ¡Muchas gracias por participar!`;
+                    successBox.classList.remove('hidden');
+                } else {
+                    throw new Error('Error en la respuesta del servidor');
+                }
+            } catch (error) {
+                setLoadingState(false);
+                errorBox.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
